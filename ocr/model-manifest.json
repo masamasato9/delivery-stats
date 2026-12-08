@@ -1,0 +1,44 @@
+[
+  {
+    "model": "fast",
+    "name": "LICENSE",
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/LICENSE"
+  },
+  {
+    "model": "fast",
+    "name": "jpn.traineddata",
+    "bytes": 2471260,
+    "sha256": "1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/jpn.traineddata"
+  },
+  {
+    "model": "fast",
+    "name": "eng.traineddata",
+    "bytes": 4113088,
+    "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/4.1.0/eng.traineddata"
+  },
+  {
+    "model": "best",
+    "name": "LICENSE",
+    "bytes": 10173,
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/4.1.0/LICENSE"
+  },
+  {
+    "model": "best",
+    "name": "jpn.traineddata",
+    "bytes": 14330109,
+    "sha256": "36bdf9ac823f5911e624c30d0553e890b8abc7c31a65b3ef14da943658c40b79",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/4.1.0/jpn.traineddata"
+  },
+  {
+    "model": "best",
+    "name": "eng.traineddata",
+    "bytes": 15400601,
+    "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba",
+    "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/4.1.0/eng.traineddata"
+  }
+]

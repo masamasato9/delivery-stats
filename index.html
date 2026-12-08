@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121212">
+  <title>Delivery Stats</title>
+  <link rel="manifest" href="/delivery-stats/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/delivery-stats/icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/delivery-stats/icons/icon-192.png">
+  <script type="module" crossorigin src="/delivery-stats/assets/app-ijMeDQ3G.js"></script>
+  <link rel="stylesheet" crossorigin href="/delivery-stats/assets/app-CA-Ycj4b.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="wrap header-inner"><span id="app-logo" hidden></span><div class="brand-copy"><span class="brand">Delivery<span> Stats</span></span><span class="audience">Uber Eats 配達員向け</span></div></div>
+  </header>
+  <main class="wrap">
+    <aside id="pwa-update" class="card" aria-label="アプリ更新" hidden>
+      <p id="pwa-update-message" role="status">新しいバージョンが利用できます。</p>
+      <div class="actions"><button id="pwa-update-now" class="primary" type="button">更新する</button>
+        <button id="pwa-update-later" type="button">あとで</button></div>
+    </aside>
+    <section id="calculator" class="screen" aria-labelledby="calculator-title">
+      <header class="screen-header"><h1 id="calculator-title">時給計算</h1></header>
+      <div class="hero-result">
+        <p>1時間あたりの売上</p>
+        <div class="wage-total"><output id="wage" aria-live="polite" for="wage-sales wage-hours wage-minutes">—</output><span>円 / 時間</span></div>
+      </div>
+      <form id="wage-form" class="card" autocomplete="off">
+        <label for="wage-sales">売上金額</label>
+        <div class="input-unit"><input id="wage-sales" inputmode="numeric" placeholder="例 18,205" aria-describedby="wage-sales-error"><span>円</span></div>
+        <p class="error field-error" id="wage-sales-error" aria-live="polite"></p>
+        <fieldset><legend>稼働時間</legend>
+          <div class="two-col">
+            <div class="input-unit"><input id="wage-hours" inputmode="numeric" placeholder="0" aria-label="時間" aria-describedby="wage-duration-error"><span>時間</span></div>
+            <div class="input-unit"><input id="wage-minutes" inputmode="numeric" placeholder="0" aria-label="分" aria-describedby="wage-duration-error"><span>分</span></div>
+          </div>
+          <p class="error field-error" id="wage-duration-error" aria-live="polite"></p>
+        </fieldset>
+        <div class="form-footer"><p>入力・計算結果は保存されません。</p><button type="reset">リセット</button></div>
+      </form>
+    </section>
+    <section id="registration" class="screen" aria-labelledby="registration-title" hidden>
+      <header class="screen-header"><h1 id="registration-title">登録</h1><p>売上画面を読み取るか、日別データを手動入力します。</p></header>
+      <section class="card registration-card" aria-labelledby="registration-source-title">
+        <h2 id="registration-source-title">登録方法</h2>
+        <div class="registration-actions">
+          <label class="button primary" for="registration-images">画像を選択</label>
+          <input class="visually-hidden file-control" id="registration-images" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple>
+          <button type="button" id="manual-entry">手動入力</button>
+        </div>
+        <p class="hint">PNG・JPEG・WebP · 複数選択可</p>
+        <p id="image-count" class="hint"></p>
+        <ul id="image-list" class="image-list"></ul>
+        <div class="actions">
+          <button class="primary" id="read-images" type="button" hidden>読み取る</button>
+          <button id="stop-reading" type="button" hidden>中断</button>
+        </div>
+        <progress id="scan-progress" aria-label="読み取り進捗" value="0" max="1" hidden></progress>
+        <p id="scan-status" class="operation-status" role="status"></p>
+      </section>
+      <p class="notice" id="memory-notice">入力内容を確定すると、このブラウザに保存します。未保存の入力は再読み込み・終了で消えます。</p>
+      <div id="reviews"></div>
+    </section>
+    <section id="calendar" class="screen" aria-labelledby="calendar-title" hidden>
+      <header class="screen-header"><h1 id="calendar-title">カレンダー</h1></header>
+      <section class="card" aria-label="月間サマリー">
+        <h2>月間サマリー</h2>
+        <dl id="month-summary" class="month-summary"></dl>
+        <p id="month-empty" class="hint"></p>
+      </section>
+      <section class="card calendar-card" aria-label="月間カレンダー">
+        <div class="calendar-navigation">
+          <button type="button" id="previous-month" aria-label="前の月">‹</button>
+          <h2 id="current-month"></h2>
+          <button type="button" id="next-month" aria-label="次の月">›</button>
+          <button type="button" id="today-month">当月</button>
+        </div>
+        <p class="hint">日付・売上（円）・時給（円/時）</p>
+        <div class="calendar-grid weekdays" aria-hidden="true"><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="saturday">土</span><span class="sunday">日</span></div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+        <p id="calendar-status" class="operation-status" role="status"></p>
+      </section>
+      <section class="card" id="day-detail" aria-label="日別詳細"></section>
+    </section>
+    <section id="analysis" class="screen" aria-labelledby="analysis-title" hidden>
+      <header class="screen-header"><h1 id="analysis-title">分析</h1></header>
+      <section class="card" aria-label="期間集計">
+        <fieldset class="analysis-periods" id="analysis-kind">
+          <legend>集計期間</legend>
+          <div class="analysis-segments">
+            <input class="visually-hidden" type="radio" name="analysis-period" id="period-week" value="week" checked><label for="period-week">週間</label>
+            <input class="visually-hidden" type="radio" name="analysis-period" id="period-month" value="month"><label for="period-month">月間</label>
+            <input class="visually-hidden" type="radio" name="analysis-period" id="period-year" value="year"><label for="period-year">年間</label>
+          </div>
+        </fieldset>
+        <p id="analysis-period"></p>
+        <div class="analysis-nav">
+          <button type="button" data-analysis-move="-1">前の期間</button>
+          <button type="button" id="analysis-current">今週</button>
+          <button type="button" data-analysis-move="1">次の期間</button>
+        </div>
+        <p id="analysis-status" class="operation-status" role="status"></p>
+        <dl id="analysis-summary" class="analysis-summary"></dl>
+      </section>
+      <section class="card" aria-label="売上と稼働の推移">
+        <div class="analysis-select">
+          <label for="analysis-metric">グラフ</label>
+          <select id="analysis-metric">
+            <option value="total">売上金額</option><option value="hourly">時給金額</option>
+            <option value="minutes">オンライン時間</option><option value="deliveries">配達件数</option>
+            <option value="average">配達単価</option><option value="efficiency">配達効率</option>
+            <option value="breakdown">売上内訳</option>
+          </select>
+        </div>
+        <div id="analysis-chart" hidden>
+          <p id="analysis-reference"></p>
+          <div id="analysis-plot" hidden><canvas id="analysis-canvas" width="0" height="0" role="img" aria-describedby="analysis-reference"></canvas></div>
+          <output id="analysis-point" aria-live="polite"></output>
+          <details><summary>詳細数値</summary><table aria-label="グラフの詳細数値"><tbody id="analysis-values"></tbody></table></details>
+        </div>
+      </section>
+    </section>
+    <section id="management" class="screen" aria-labelledby="management-title" hidden>
+      <header class="screen-header"><h1 id="management-title">管理</h1></header>
+      <section class="card">
+        <h2>端末内データ</h2>
+        <dl id="storage-summary" class="month-summary"></dl>
+        <p>保存先はこのブラウザです。ブラウザのデータ削除や容量管理により失われる場合があります。</p>
+        <p class="hint">定期的にZIPを作成し、別の保存先にも保管してください。</p>
+      </section>
+      <section class="card" aria-labelledby="pwa-title">
+        <h2 id="pwa-title">オフラインとインストール</h2>
+        <p id="pwa-network"></p>
+        <p id="pwa-display"></p>
+        <p id="pwa-shell">アプリ本体：準備状況を確認中</p>
+        <p id="pwa-ocr">OCR資産：準備状況を確認中</p>
+        <p id="pwa-storage">永続ストレージ：取得不可</p>
+        <p id="pwa-update-status"></p>
+        <div class="actions">
+          <button id="pwa-prepare" class="primary" type="button" disabled>オフラインOCRを準備</button>
+          <button id="pwa-persist" type="button" hidden>永続ストレージを要求</button>
+          <button id="pwa-check" type="button" disabled>更新を確認</button>
+          <button id="pwa-install" type="button" hidden>アプリをインストール</button>
+        </div>
+        <p id="pwa-feedback" role="status"></p>
+        <details>
+          <summary>ホーム画面への追加方法</summary>
+          <p>iPhone・iPadはSafariの共有メニューで「ホーム画面に追加」を選びます。Android、Mac、Windowsでは、対応ブラウザに表示されるアプリのインストール操作を使います。</p>
+        </details>
+      </section>
+      <section class="card transfer-card" aria-label="ZIPバックアップ">
+        <h2>ZIPバックアップ</h2>
+        <p id="zip-availability" class="hint"></p>
+        <button id="backup-create" class="primary" type="button" disabled>ZIPを作成</button>
+      </section>
+      <section class="card transfer-card" aria-labelledby="restore-title">
+        <h2 id="restore-title">ZIP復元</h2>
+        <label for="restore-file">復元するZIPファイル</label>
+        <input id="restore-file" type="file" accept=".zip,application/zip" disabled>
+        <div id="restore-preview" hidden>
+          <h3>復元プレビュー</h3>
+          <p id="restore-report"></p>
+          <details><summary>重複日付の一覧</summary><ul id="restore-dates"></ul></details>
+          <label for="restore-conflicts">重複日の処理</label>
+          <select id="restore-conflicts">
+            <option value="keep">現在のデータを維持</option>
+            <option value="overwrite">重複日をバックアップで上書き</option>
+          </select>
+          <button id="restore-confirm" class="primary" type="button">復元を実行</button>
+          <button id="restore-cancel" type="button">キャンセル</button>
+        </div>
+      </section>
+      <section class="card transfer-card" aria-label="CSV出力">
+        <h2>CSV出力</h2>
+        <label for="csv-period">CSVの期間</label>
+        <select id="csv-period">
+          <option value="week">今週</option><option value="month" selected>今月</option><option value="year">今年</option>
+          <option value="all">全期間</option><option value="custom">任意期間</option>
+        </select>
+        <div id="csv-dates" hidden>
+          <label for="csv-start">開始日</label><input id="csv-start" type="date">
+          <label for="csv-end">終了日</label><input id="csv-end" type="date">
+        </div>
+        <button id="csv-create" class="primary" type="button" disabled>CSVを作成</button>
+      </section>
+      <section class="card">
+        <p id="transfer-status" class="operation-status" role="status"></p>
+        <div id="transfer-downloads"></div>
+        <p class="hint">ファイルには売上データが含まれます。ZIPとCSVは暗号化されません。</p>
+      </section>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <div class="wrap nav-inner">
+      <button type="button" data-screen="calculator" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8m-8 5h2m4 0h2m-8 4h2m4 0h2"/></svg><span>時給計算</span>
+      </button>
+      <button type="button" data-screen="registration">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3m0-4h18"/></svg><span>登録</span>
+      </button>
+      <button type="button" data-screen="calendar">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h2m-7 3h2"/></svg><span>カレンダー</span>
+      </button>
+      <button type="button" data-screen="analysis">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M8 16v-3m5 3V9m5 7V5"/></svg><span>分析</span>
+      </button>
+      <button type="button" data-screen="management">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h5m4 0h7M4 12h9m4 0h3M4 18h2m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg><span>管理</span>
+      </button>
+    </div>
+  </nav>
+  <dialog id="image-dialog" aria-label="拡大画像">
+    <form method="dialog"><button>閉じる</button></form>
+    <img alt="選択したスクリーンショットの拡大表示">
+  </dialog>
+</body>
+</html>
