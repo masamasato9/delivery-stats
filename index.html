@@ -8,7 +8,7 @@
   <link rel="manifest" href="/delivery-stats/manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="/delivery-stats/icons/icon-180.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/delivery-stats/icons/icon-192.png">
-  <script type="module" crossorigin src="/delivery-stats/assets/app-ijMeDQ3G.js"></script>
+  <script type="module" crossorigin src="/delivery-stats/assets/app-BFVi--Gd.js"></script>
   <link rel="stylesheet" crossorigin href="/delivery-stats/assets/app-CA-Ycj4b.css">
 </head>
 <body>
@@ -59,6 +59,13 @@
         </div>
         <progress id="scan-progress" aria-label="読み取り進捗" value="0" max="1" hidden></progress>
         <p id="scan-status" class="operation-status" role="status"></p>
+        <details>
+          <summary>配達件数の診断</summary>
+          <label class="check"><input id="delivery-diagnostic" type="checkbox">次の読み取りの診断を端末に記録する</label>
+          <p class="hint">画像は含みません。画像の照合用ハッシュと件数候補を含む診断を、この画面から手動で書き出せます。</p>
+          <button id="delivery-diagnostic-reset" type="button" hidden>次の読み取り用にワーカーを終了</button>
+          <button id="delivery-diagnostic-export" type="button" hidden>診断JSONをダウンロード</button>
+        </details>
       </section>
       <p class="notice" id="memory-notice">入力内容を確定すると、このブラウザに保存します。未保存の入力は再読み込み・終了で消えます。</p>
       <div id="reviews"></div>
